@@ -5,6 +5,7 @@ import {
   insertSourceBlock,
   insertInlineSource,
   sourceBlockParagraphBehavior,
+  type EditorDragPreviewData,
 } from "@tau/plugins";
 import { HtmlBlock } from "./HtmlBlock";
 import { HtmlInline } from "./HtmlInline";
@@ -19,7 +20,14 @@ export const htmlExtension = defineEditorExtension({
       collaboration: { textFields: ["html"] },
       kind: "block",
       isVoid: true,
-      drag: true,
+      drag: {
+        self: true,
+        children: true,
+        preview: (element): EditorDragPreviewData =>
+          element.html.trim()
+            ? { label: "HTML", text: element.html, variant: "code", icon: "code" }
+            : { label: "HTML", icon: "code" },
+      },
       isEmpty: (element) => !element.html,
       render: (props) => <HtmlBlock {...props} />,
     }),
