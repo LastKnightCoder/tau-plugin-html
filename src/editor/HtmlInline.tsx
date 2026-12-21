@@ -22,7 +22,7 @@ export function HtmlInline({ attributes, children, element }: EditorElementRende
   }, [open]);
   const preview = <span data-tau-html-inline dangerouslySetInnerHTML={{ __html: element.html || "HTML" }} />;
   const editor = <Input ref={attach} defaultValue={source.value} readOnly={readOnly}
-    onKeyDown={event => { event.stopPropagation(); if (event.key === "Enter" && !event.nativeEvent.isComposing) { event.preventDefault(); setOpen(false); } }}
+    onKeyDown={event => { event.stopPropagation(); if (event.key === "Enter") { event.preventDefault(); setOpen(false); } }}
     placeholder={t("inline.placeholder")} aria-label={t("inline.sourceLabel")} />;
   return <span {...attributes} className="tau-html-inline">
     <InlineSourceBoundary />
